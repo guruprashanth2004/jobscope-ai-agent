@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JobScope AI - Search</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f2f2; text-align: center; padding: 30px; }
+        form { background: white; padding: 20px; display: inline-block; border-radius: 8px; }
+        input { padding: 8px; margin: 10px; width: 250px; }
+        button { padding: 8px 16px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background: #45a049; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>JobScope AI</h1>
+    <p>Enter company and role to get instant insights</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="POST">
+        <input type="text" name="company" placeholder="Company Name" required><br>
+        <input type="text" name="role" placeholder="Job Role" required><br>
+        <button type="submit">Search</button>
+    </form>
+</body>
+</html>

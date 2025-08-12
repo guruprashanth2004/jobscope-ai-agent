@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results - JobScope AI</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 30px; }
+        h1 { color: #333; }
+        .section { background: white; padding: 15px; margin-bottom: 15px; border-radius: 6px; }
+        a { color: #007BFF; }
+    </style>
+</head>
+<body>
+    <h1>Results for {{ data.company }} - {{ data.role }}</h1>
+
+    <div class="section">
+        <h2>Company Overview</h2>
+        <p>{{ data.overview.summary }}</p>
+        <p><strong>HQ:</strong> {{ data.overview.hq_line }}</p>
+        <p><strong>Founded:</strong> {{ data.overview.founded_line }}</p>
+        <p><strong>Employees:</strong> {{ data.overview.employee_line }}</p>
+        <p><strong>Website:</strong>
+            {% for site in data.overview.website_candidates %}
+                <a href="{{ site }}" target="_blank">{{ site }}</a><br>
+            {% endfor %}
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Latest News</h2>
+        {% for news_item in data.news %}
+            <p><a href="{{ news_item.link }}" target="_blank">{{ news_item.title }}</a></p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Role Insights</h2>
+        <p><strong>Skills:</strong> {{ data.role_insights.skills|join(', ') }}</p>
+        <p><strong>Experience:</strong> {{ data.role_insights.years_experience }} years</p>
+        <p><strong>Salary Estimate:</strong> {{ data.role_insights.salary_estimate }}</p>
+        <h3>Sample Job Postings</h3>
+        {% for job in data.role_insights.job_postings_sample %}
+            <p><a href="{{ job.link }}" target="_blank">{{ job.title }}</a></p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Final Summary</h2>
+        <p>{{ data.final_summary }}</p>
+    </div>
+
+    <a href="/">&#8592; Back</a>
+</body>
+</html>
